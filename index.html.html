@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نتيجة الطالب</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f9f9f9;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+    h2 {
+      text-align: right;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+      font-size: 15px;
+    }
+    th {
+      background-color: #f1f1f1;
+      font-weight: bold;
+    }
+    .login {
+      max-width: 400px;
+      margin: 60px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="login" id="loginBox">
+    <h2>تسجيل الدخول</h2>
+    <input type="text" id="nid" placeholder="الرقم القومي" />
+    <input type="password" id="password" placeholder="كلمة السر" />
+    <button onclick="login()">عرض النتيجة</button>
+    <p id="error" style="color:red;"></p>
+  </div>
+
+  <div class="container hidden" id="resultBox">
+    <h2>اسم الطالب: إسلام ياسر ماجد علي عبد المجيد</h2>
+    <h3>حالة الطالب في الفرقة: <span style="color: green">مستجد</span></h3>
+    <table>
+      <thead>
+        <tr>
+          <th>كود المقرر</th>
+          <th>المقرر باللغة العربية</th>
+          <th>التقدير</th>
+          <th>الحالة</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>022</td><td>هيدروليكا</td><td>ج</td><td>ناجح</td></tr>
+        <tr><td>023</td><td>الديناميكا الحرارية</td><td>ج</td><td>ناجح</td></tr>
+        <tr><td>025</td><td>هندسة كهربائية</td><td>ج ج</td><td>ناجح</td></tr>
+        <tr><td>033</td><td>أسس التصميم بالحاسب (CAD)</td><td>ج</td><td>ناجح</td></tr>
+        <tr><td>5AG</td><td>مبادئ علم الأراضى</td><td>ج</td><td>ناجح</td></tr>
+        <tr><td>R100</td><td>قرآن كريم (مادة ممتدة)</td><td>ج ج</td><td>ناجح</td></tr>
+        <tr><td>R107</td><td>تاريخ الخلفاء الراشدين</td><td>ج ج</td><td>ناجح</td></tr>
+        <tr><td>R108</td><td>لغة إنجليزية</td><td>م</td><td>ناجح</td></tr>
+        <tr><td>034</td><td>البرمجة بالحاسب الآلي</td><td>م</td><td>ناجح</td></tr>
+        <tr><td>017</td><td>نظرية الآلات</td><td>ج</td><td>ناجح</td></tr>
+        <tr><td>019F</td><td>انتقال الحرارة والمادة</td><td>ج</td><td>ناجح</td></tr>
+        <tr><td>030</td><td>المعادلات التفاضلية</td><td>ج</td><td>ناجح</td></tr>
+        <tr><td>3AG</td><td>أساسيات إنتاج المحاصيل</td><td>ج ج</td><td>ناجح</td></tr>
+        <tr><td>024</td><td>نظرية الإنشاءات للمباني الزراعية</td><td>ج</td><td>ناجح</td></tr>
+        <tr><td colspan="2"><strong>حالة النجاح</strong></td><td colspan="2">منقول</td></tr>
+        <tr><td colspan="2"><strong>التقدير</strong></td><td colspan="2">جيد جداً</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const users = {
+      "30501280103695": "3695@azhar",
+    };
+
+    // Add 100 fake users
+    for (let i = 0; i < 100; i++) {
+      const nid = (30000000000000 + Math.floor(Math.random() * 100000000)).toString();
+      const password = Math.random().toString(36).slice(-6) + "@azhar";
+      users[nid] = password;
+    }
+
+    function login() {
+      const nid = document.getElementById("nid").value;
+      const password = document.getElementById("password").value;
+      const error = document.getElementById("error");
+
+      if (users[nid] === password) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("resultBox").classList.remove("hidden");
+      } else {
+        error.textContent = "بيانات الدخول غير صحيحة. حاول مرة أخرى.";
+      }
+    }
+  </script>
+</body>
+</html>
